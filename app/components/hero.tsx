@@ -36,10 +36,10 @@ export function Hero() {
           <span aria-hidden>🇵🇭</span> Built for Filipino job seekers
         </div>
         <h1>
-          Your career,
+          Navigate your career.
           <br />
           <span>
-            on course.
+            Shape your future.
             <svg viewBox="0 0 400 20" preserveAspectRatio="none" aria-hidden>
               <path
                 fill="#18b6aa"

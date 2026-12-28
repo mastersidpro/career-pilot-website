@@ -1,0 +1,94 @@
+.home {
+  font-weight: 600;
+  color: var(--blue);
+}
+.page {
+  width: min(88%, 1080px);
+  margin: auto;
+  padding: clamp(36px, 6vw, 84px) 0;
+}
+.intro {
+  padding-bottom: 36px;
+  border-bottom: 1px solid var(--line);
+}
+.intro h1 {
+  font-size: clamp(36px, 5vw, 62px);
+  margin: 0;
+  letter-spacing: -0.045em;
+  line-height: 1.1;
+}
+.intro p {
+  font-size: 18px;
+  max-width: 65ch;
+  margin: 18px 0;
+}
+.intro time {
+  font-size: 14px;
+  color: var(--muted);
+}
+.layout {
+  display: grid;
+  grid-template-columns: 240px minmax(0, 1fr);
+  gap: 7%;
+  padding-top: 40px;
+}
+.layout aside {
+  position: sticky;
+  top: calc(var(--header) + 28px);
+  align-self: start;
+  max-height: calc(100dvh - var(--header) - 54px);
+  overflow: auto;
+}
+.layout strong {
+  font-size: 17px;
+  display: block;
+  margin-bottom: 10px;
+}
+.layout aside a {
+  display: block;
+  color: var(--muted);
+  font-size: 15px;
+  padding: 7px 0;
+}
+.layout aside a:hover {
+  color: var(--blue);
+  text-decoration: underline;
+}
+.layout section {
+  scroll-margin-top: 24px;
+}
+.layout section + section {
+  margin-top: 34px;
+  padding-top: 34px;
+  border-top: 1px solid var(--line);
+}
+.layout h2 {
+  font-size: clamp(23px, 2.1vw, 28px);
+  letter-spacing: -0.03em;
+}
+.layout p {
+  margin-top: 14px;
+  line-height: 1.75;
+  overflow-wrap: anywhere;
+}
+.layout article a {
+  color: var(--blue);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+@media (max-width: 800px) {
+  .layout {
+    display: block;
+    padding-top: 24px;
+  }
+  .layout aside {
+    position: static;
+    max-height: none;
+    padding-bottom: 20px;
+    border-bottom: 1px solid var(--line);
+    margin-bottom: 30px;
+  }
+  .intro p {
+    font-size: 16px;
+  }
+}

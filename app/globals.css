@@ -185,7 +185,7 @@ a.apk:hover {
 }
 .scene .phone {
   position: absolute;
-  width: min(17.2vw, 252px);
+  width: min(15vw, 224px);
   right: 10%;
   bottom: 7%;
   transform: rotate(7deg);
@@ -256,8 +256,8 @@ a.apk:hover {
   font: 19px/1.2 Arial;
 }
 h1 {
-  font-size: clamp(64px, 6.25vw, 100px);
-  line-height: 1.02;
+  font-size: clamp(36px, 3.95vw, 62px);
+  line-height: 1.12;
   letter-spacing: -0.063em;
   font-weight: 750;
   margin: 25px 0 37px;
@@ -436,7 +436,7 @@ strong {
   background: currentColor;
 }
 #how-it-works {
-  overflow: hidden;
+  overflow: clip;
   background:
     radial-gradient(circle at 24% 52%, #126494 0%, transparent 36%),
     linear-gradient(115deg, #123966, #0a2143 76%);
@@ -568,25 +568,6 @@ details[open] summary:after {
 details p {
   margin-top: 12px;
 }
-.footer-links,
-.top-link {
-  display: flex;
-  align-items: center;
-  gap: 24px;
-}
-.top-link {
-  gap: 8px;
-}
-.top-link svg {
-  transform: rotate(-90deg);
-}
-footer {
-  background: #f4f9ff;
-  border-top: 1px solid #e0ecfa;
-  font-size: 15px;
-  padding: 40px 0;
-  font-weight: 600;
-}
 body:has(dialog[open]) {
   overflow: hidden;
 }
@@ -663,8 +644,7 @@ dialog p {
   :root {
     --header: 68px;
   }
-  .bar img,
-  footer img {
+  .bar img {
     width: 154px;
   }
   .bar .apk {
@@ -697,7 +677,7 @@ dialog p {
     width: 48%;
   }
   h1 {
-    font-size: 7vw;
+    font-size: 4.35vw;
   }
   ul {
     gap: 12px;
@@ -728,7 +708,7 @@ dialog p {
     font-size: 12px;
   }
   h1 {
-    font-size: clamp(46px, 13vw, 74px);
+    font-size: min(8.55vw, 52px);
     margin: 18px 0 24px;
   }
   .intro p {
@@ -777,19 +757,8 @@ dialog p {
     gap: 26px;
     padding: 52px 0;
   }
-  .footer-links {
-    order: 3;
-    width: 100%;
-    justify-content: center;
-  }
-  footer .row {
-    flex-wrap: wrap;
-    row-gap: 28px;
-  }
   h1 .flight {
-    width: 26%;
-    left: 102%;
-    bottom: 10%;
+    display: none;
   }
   .eyebrow {
     font-size: 10px;
@@ -844,9 +813,6 @@ dialog p {
   .close {
     width: 36px;
     height: 36px;
-  }
-  footer {
-    font-size: 14px;
   }
 }
 @media (max-width: 360px) {
@@ -959,13 +925,117 @@ dialog p {
   .card:hover svg {
     transform: translate(3px, -3px) rotate(-45deg);
   }
-  @supports (animation-timeline: view()) {
-    .showcase,
-    .instructions,
-    #faq > div {
-      animation: rise linear both;
+}
+
+@keyframes page-progress {
+  from {
+    transform: scaleX(0);
+  }
+  to {
+    transform: scaleX(1);
+  }
+}
+@keyframes phone-drift {
+  from {
+    transform: rotate(7deg);
+  }
+  to {
+    transform: translateY(12%) rotate(-2deg);
+  }
+}
+@keyframes reveal {
+  from {
+    opacity: 0.25;
+    translate: 0 26px;
+  }
+  to {
+    opacity: 1;
+    translate: 0 0;
+  }
+}
+@keyframes unfold {
+  from {
+    transform: translateX(var(--stack-offset)) rotate(0deg);
+  }
+}
+
+@media screen and (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: view()) and
+    (animation-range: entry 0% entry 100%) {
+    header::after {
+      content: "";
+      position: absolute;
+      inset: auto 0 -1px;
+      height: 3px;
+      background: linear-gradient(90deg, #195dad, #20a99a);
+      transform-origin: left;
+      animation: page-progress linear both;
+      animation-timeline: scroll(root block);
+    }
+
+    #overview {
+      view-timeline-name: --overview;
+    }
+    .scene .phone {
+      animation:
+        rise 0.85s 0.15s ease-out backwards,
+        phone-drift linear both;
+      animation-timeline: auto, --overview;
+      animation-range:
+        normal,
+        exit 0% exit 100%;
+    }
+
+    /* Track the row against the page, independent of horizontal swiping. */
+    .rail {
+      view-timeline-name: --toolkit;
+    }
+    .card {
+      animation: reveal ease-out both;
+      animation-timeline: --toolkit;
+      animation-range: entry 0% entry 52%;
+    }
+    .card:nth-child(4n + 2) {
+      animation-range: entry 8% entry 60%;
+    }
+    .card:nth-child(4n + 3) {
+      animation-range: entry 16% entry 68%;
+    }
+    .card:nth-child(4n) {
+      animation-range: entry 24% entry 76%;
+    }
+
+    .showcase {
+      view-timeline-name: --phones;
+    }
+    .showcase .phone {
+      --stack-offset: 42%;
+      animation: unfold ease-out both;
+      animation-timeline: --phones;
+      animation-range: entry 0% entry 85%;
+    }
+    .showcase .phone:last-child {
+      --stack-offset: -42%;
+      animation:
+        rise 0.3s ease-out,
+        unfold ease-out both;
+      animation-timeline: auto, --phones;
+      animation-range:
+        normal,
+        entry 0% entry 85%;
+    }
+
+    .step,
+    #faq details,
+    #faq h2 {
+      animation: reveal ease-out both;
       animation-timeline: view();
-      animation-range: entry 0% entry 35%;
+      animation-range: entry 0% entry 85%;
+    }
+    .card:focus-visible,
+    .step:focus-visible,
+    #faq details:focus-within {
+      animation: none;
     }
   }
 }

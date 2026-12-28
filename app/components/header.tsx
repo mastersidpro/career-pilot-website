@@ -4,9 +4,12 @@ import { useState, useEffect, useRef } from "react";
 import { Brand, links } from "./navigation";
 
 function ApkDownload() {
-  const url = process.env.NEXT_PUBLIC_APK_URL?.trim();
-  const content = (
-    <>
+  const url =
+    process.env.NEXT_PUBLIC_APK_URL?.trim() ||
+    "https://drive.google.com/file/d/1Y4V8x1SNC651Vkp7M3WB9W_G43bHDuyi/view?usp=drive_link";
+
+  return (
+    <a className="apk" href={url} target="_blank" rel="noopener noreferrer">
       <svg
         width="18"
         height="18"
@@ -21,17 +24,7 @@ function ApkDownload() {
         <path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4" />
       </svg>
       Download APK
-    </>
-  );
-
-  return url ? (
-    <a className="apk" href={url} download>
-      {content}
     </a>
-  ) : (
-    <button className="apk" disabled>
-      {content}
-    </button>
   );
 }
 

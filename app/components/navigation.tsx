@@ -1,3 +1,4 @@
+import Link from "next/link";
 import Image from "next/image";
 
 export const links = [
@@ -7,16 +8,20 @@ export const links = [
   { id: "faq", label: "FAQ" },
 ];
 
-export function Brand() {
+export function Brand({ dark = false }: { dark?: boolean } = {}) {
   return (
-    <a href="#overview">
+    <Link href="/#overview">
       <Image
         unoptimized
-        src="/website-assets/brand/logo-on-light.png"
+        src={
+          dark
+            ? "/website-assets/brand/logo-on-dark.png"
+            : "/website-assets/brand/logo-on-light.png"
+        }
         width={192}
         height={40}
         alt="CareerPilot"
       />
-    </a>
+    </Link>
   );
 }
