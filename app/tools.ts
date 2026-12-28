@@ -55,4 +55,6 @@ export const tools = [
     summary: "Keep your work history, education and skills together.",
     tip: "Save each section as you go. Your profile supplies details for your resume and cover letters so you only enter them once.",
   },
-];
+] as const;
+
+export type ToolScreen = (typeof tools)[number]["screen"];
