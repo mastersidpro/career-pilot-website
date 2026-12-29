@@ -1,6 +1,11 @@
 import type { Metadata } from "next";
 
-export const siteUrl = new URL(process.env.NEXT_PUBLIC_SITE_URL?.trim()!);
+const configuredUrl =
+  process.env.NEXT_PUBLIC_SITE_URL?.trim() || "career-pilot-website.vercel.app";
+
+export const siteUrl = new URL(
+  /^https?:\/\//i.test(configuredUrl) ? configuredUrl : `https://${configuredUrl}`,
+);
 
 export const pages = {
   "/": {
