@@ -1,36 +1,53 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# CareerPilot website
 
-## Getting Started
+CareerPilot is an offline Android app for Filipino job seekers. This repository contains its public website, where visitors can explore the resume builder, application tracker, and interview practice tools, download the APK, and read the privacy policy and terms of use.
 
-First, run the development server:
+The site uses the Next.js App Router, React, TypeScript, and Tailwind CSS.
 
-```bash
+## Run locally
+
+Use Node.js 24 and npm. From the repository root, run these commands.
+
+```sh
+npm ci
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Open [http://localhost:3000](http://localhost:3000). You can preview the site without an environment file. To test the download link or analytics, configure the variables below and restart the development server.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Environment variables
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+Create `.env.local` in the repository root for local overrides. Git ignores this file. All three values are public, so keep secrets out of them.
 
-## Learn More
+| Variable | Purpose | When omitted |
+| --- | --- | --- |
+| `NEXT_PUBLIC_SITE_URL` | Base URL for canonical links, social previews, structured data, and the sitemap. Bare hostnames default to HTTPS. Explicit HTTP and HTTPS URLs keep their scheme. | Uses `https://career-pilot-website.vercel.app`. |
+| `NEXT_PUBLIC_APK_URL` | Public URL of the Android release linked from **Download APK** in the header. | The link remains visible but has no download destination. |
+| `NEXT_PUBLIC_GA_ID` | Accepts a GA4 measurement ID (`G-…`) or a Google Tag Manager container ID (`GTM-…`). | Analytics stays off. |
 
-To learn more about Next.js, take a look at the following resources:
+A GA4 measurement ID loads Google Analytics directly. A Tag Manager ID loads the container only. For GA4 tracking through Tag Manager, configure and publish a Google tag for the GA4 property inside that container.
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+## Build and deploy
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+Run the checks and preview the production build locally.
 
-## Deploy on Vercel
+```sh
+npm run lint
+npm run build
+npm start
+```
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+On Vercel, set the environment variables for each deployment environment before building. Next.js embeds public values at build time, so redeploy after changing them. Leave `NEXT_PUBLIC_GA_ID` unset in Preview to keep test visits out of production analytics. Vercel previews request that search engines skip indexing and following links.
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+After deployment, check that **Download APK** opens the intended release and that [the sitemap](https://career-pilot-website.vercel.app/sitemap.xml) lists the production domain.
+
+## Where to make changes
+
+| File | What it controls |
+| --- | --- |
+| [app/page.tsx](app/page.tsx) | Homepage sections and their order |
+| [app/tools.ts](app/tools.ts) | Feature explorer content |
+| [app/components/header.tsx](app/components/header.tsx) | Navigation and APK download link |
+| [app/layout.tsx](app/layout.tsx) | Shared layout, analytics, and indexing settings |
+| [app/seo.ts](app/seo.ts) | Site URL, page metadata, and routes included in the sitemap |
+| [app/privacy-policy/page.tsx](app/privacy-policy/page.tsx) and [app/terms-of-use/page.tsx](app/terms-of-use/page.tsx) | Legal pages |
