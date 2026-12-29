@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 
-export const siteUrl = new URL(process.env.SITE_URL?.trim()!);
+export const siteUrl = new URL(process.env.NEXT_PUBLIC_SITE_URL?.trim()!);
 
 export const pages = {
   "/": {

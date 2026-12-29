@@ -1,3 +1,4 @@
+import { GoogleAnalytics, GoogleTagManager } from "@next/third-parties/google";
 import type { Metadata } from "next";
 import localFont from "next/font/local";
 import { Footer } from "./components/footer";
@@ -23,12 +24,24 @@ export const metadata: Metadata = {
         },
 };
 
+function Analytics() {
+  const id = process.env.NEXT_PUBLIC_GA_ID?.trim();
+  if (!id) return null;
+
+  if (/^GTM-[A-Z0-9]+$/.test(id)) {
+    return <GoogleTagManager gtmId={id} />;
+  }
+
+  return /^G-[A-Z0-9]+$/.test(id) ? <GoogleAnalytics gaId={id} /> : null;
+}
+
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html lang="en-PH" className={geist.className}>
       <body id="top">
         {children}
         <Footer />
+        <Analytics />
       </body>
     </html>
   );
