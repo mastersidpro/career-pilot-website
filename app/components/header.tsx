@@ -4,9 +4,7 @@ import { useState, useEffect, useRef } from "react";
 import { Brand, links } from "./navigation";
 
 function ApkDownload() {
-  const url =
-    process.env.NEXT_PUBLIC_APK_URL?.trim() ||
-    "https://drive.google.com/file/d/1Y4V8x1SNC651Vkp7M3WB9W_G43bHDuyi/view?usp=drive_link";
+  const url = process.env.NEXT_PUBLIC_APK_URL?.trim();
 
   return (
     <a className="apk" href={url} target="_blank" rel="noopener noreferrer">

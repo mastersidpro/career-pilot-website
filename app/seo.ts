@@ -1,12 +1,6 @@
 import type { Metadata } from "next";
 
-const productionHost = process.env.VERCEL_PROJECT_PRODUCTION_URL?.trim();
-export const siteUrl = new URL(
-  process.env.SITE_URL?.trim() ||
-    (productionHost
-      ? `https://${productionHost}`
-      : "https://career-pilot-website.vercel.app"),
-);
+export const siteUrl = new URL(process.env.SITE_URL?.trim()!);
 
 export const pages = {
   "/": {
